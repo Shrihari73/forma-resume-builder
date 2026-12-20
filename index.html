@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6257e8">
+  <meta name="description" content="A free, offline-ready resume builder with live preview and three professional templates.">
+  <title>Forma — Free Resume Builder</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=3">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Forma home"><span class="brand-mark">f</span><span>forma<span class="brand-dot">.</span></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav-item active" data-view="builder"><span>✦</span> Resume builder</button>
+      <button class="nav-item" data-view="saved"><span>▤</span> My resumes <span class="nav-count" id="resume-count">1</span></button>
+      <div class="side-bottom">
+        <div class="offline-card"><span class="status-dot"></span><div><b id="connection-label">Ready to work offline</b><small>Your data stays on this device</small></div></div>
+        <div class="side-user"><div class="avatar">Y</div><div><b>Your workspace</b><small>Personal account</small></div></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Open menu">☰</button>
+        <div class="breadcrumbs">Workspace <span>/</span> <b id="crumb-current">Resume builder</b></div>
+        <div class="top-actions">
+          <span class="autosave" id="save-status"><i></i> All changes saved</span>
+          <button class="btn btn-ghost btn-sm" id="export-json">↧ <span>Export JSON</span></button>
+          <label class="btn btn-ghost btn-sm import-label">↥ <span>Import JSON</span><input id="import-json" type="file" accept="application/json,.json" hidden></label>
+          <button class="btn btn-primary btn-sm" id="download-pdf">Download PDF <span>↗</span></button>
+        </div>
+      </header>
+
+      <section class="view active" id="builder-view">
+        <div class="page-heading">
+          <div><div class="eyebrow">YOUR CAREER, BEAUTIFULLY PRESENTED</div><h1>Build a resume that <em>opens doors.</em></h1><p>Complete your details. Your resume updates instantly as you work.</p></div>
+          <div class="completion"><div class="completion-ring" id="completion-ring"><b id="completion-value">35%</b></div><div><b>Resume strength</b><small id="completion-caption">A good start — keep going</small></div></div>
+        </div>
+
+        <div class="workspace-grid">
+          <section class="editor-panel">
+            <div class="panel-top"><div><span class="step-kicker">STEP 01</span><h2>Your information</h2></div><span class="required-note">* Required fields</span></div>
+            <div class="form-section">
+              <div class="section-title"><span class="section-icon">◎</span><div><h3>Personal details</h3><p>How should employers reach you?</p></div></div>
+              <div class="form-grid">
+                <label class="field full"><span>Full name <b>*</b></span><input id="name" data-field="name" placeholder="e.g. Alex Morgan" value="Alex Morgan"></label>
+                <label class="field"><span>Professional title</span><input id="role" data-field="role" placeholder="e.g. Frontend Developer" value="Frontend Developer"></label>
+                <label class="field"><span>Email address <b>*</b></span><input id="email" data-field="email" type="email" placeholder="alex@email.com" value="alex.morgan@email.com"></label>
+                <label class="field"><span>Phone number</span><input id="phone" data-field="phone" placeholder="+91 98765 43210" value="+91 98765 43210"></label>
+                <label class="field"><span>Location</span><input id="location" data-field="location" placeholder="City, Country" value="Chennai, India"></label>
+                <label class="field full"><span>LinkedIn / Portfolio</span><input id="website" data-field="website" placeholder="linkedin.com/in/yourname" value="linkedin.com/in/alexmorgan"></label>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <div class="section-title"><span class="section-icon">✧</span><div><h3>Professional summary</h3><p>A short introduction that makes an impact.</p></div></div>
+              <label class="field"><span>Summary</span><textarea id="summary" data-field="summary" rows="4" placeholder="Write 2–4 lines about your strengths...">Curious frontend developer who enjoys turning complex problems into simple, accessible digital experiences. Comfortable with JavaScript, responsive design and collaborating across teams to ship thoughtful products.</textarea></label>
+              <div class="helper-row"><span>Tip: Focus on strengths, tools and the value you bring.</span><button class="text-button" id="improve-summary">✦ Improve with writing helper</button></div>
+            </div>
+
+            <div class="form-section">
+              <div class="section-title"><span class="section-icon">⌂</span><div><h3>Work experience</h3><p>Show what you have achieved.</p></div><button class="add-btn" data-add="experience">＋ Add</button></div>
+              <div id="experience-list" class="repeat-list"></div>
+            </div>
+
+            <div class="form-section">
+              <div class="section-title"><span class="section-icon">▣</span><div><h3>Education</h3><p>Your academic background.</p></div><button class="add-btn" data-add="education">＋ Add</button></div>
+              <div id="education-list" class="repeat-list"></div>
+            </div>
+
+            <div class="form-section">
+              <div class="section-title"><span class="section-icon">◇</span><div><h3>Projects</h3><p>Highlight work you are proud of.</p></div><button class="add-btn" data-add="projects">＋ Add</button></div>
+              <div id="projects-list" class="repeat-list"></div>
+            </div>
+
+            <div class="form-section">
+              <div class="section-title"><span class="section-icon">✳</span><div><h3>Skills</h3><p>Separate skills with commas.</p></div></div>
+              <label class="field"><span>Skills</span><input id="skills" data-field="skills" value="JavaScript, HTML5, CSS3, React, Responsive Design, Git"></label>
+            </div>
+            <div class="form-section last-section">
+              <div class="section-title"><span class="section-icon">☷</span><div><h3>Section order</h3><p>Drag sections to change the order in your resume.</p></div></div>
+              <div id="section-order" class="section-order" aria-label="Draggable resume section order"></div>
+              <small class="muted">Tip: Use the arrows if dragging is difficult on a touch screen.</small>
+            </div>
+          </section>
+
+          <section class="preview-panel">
+            <div class="preview-toolbar"><div><span class="step-kicker">LIVE PREVIEW</span><h2>Your resume</h2></div><div class="preview-actions"><button class="icon-btn" id="zoom-out" aria-label="Zoom out">−</button><span id="zoom-label">80%</span><button class="icon-btn" id="zoom-in" aria-label="Zoom in">＋</button></div></div>
+            <div class="template-switcher" role="group" aria-label="Choose resume template">
+              <button class="template-option selected" data-template="classic"><span class="mini-paper classic-mini"></span><span>Classic</span></button>
+              <button class="template-option" data-template="modern"><span class="mini-paper modern-mini"></span><span>Modern</span></button>
+              <button class="template-option" data-template="minimal"><span class="mini-paper minimal-mini"></span><span>Minimal</span></button>
+            </div>
+            <div class="paper-stage"><article class="resume-paper template-classic" id="resume-paper" aria-label="Live resume preview"></article></div>
+            <div class="preview-foot"><span>⌑ A4 document · 210 × 297 mm</span><span>Updates as you type</span></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="saved-view">
+        <div class="page-heading saved-heading"><div><div class="eyebrow">YOUR WORKSPACE</div><h1>My <em>resumes.</em></h1><p>Your saved resumes are stored locally on this device.</p></div><button class="btn btn-primary" id="new-resume">＋ Create new resume</button></div>
+        <div class="saved-tools"><input id="search-resumes" placeholder="⌕  Search resumes..." aria-label="Search resumes"><span id="saved-total">1 resume saved</span></div>
+        <div class="saved-grid" id="saved-grid"></div>
+      </section>
+
+      <footer class="app-footer"><span>Forma Resume Builder</span><span>Free forever · Your data stays yours</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js?v=3"></script>
+</body>
+</html>

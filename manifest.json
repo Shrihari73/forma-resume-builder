@@ -1,0 +1,17 @@
+{
+  "name": "Forma Resume Builder",
+  "short_name": "Forma",
+  "description": "Free offline-ready resume builder",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f8f8fc",
+  "theme_color": "#6257e8",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
